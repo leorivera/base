@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.google.ksp)
     // Apply Hilt for dependency injection
     alias(libs.plugins.hilt.android.gradle.plugin)
+    kotlin("kapt")
 }
 
 android {
@@ -99,4 +100,12 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
+
+    implementation("androidx.constraintlayout:constraintlayout:2.1.4") // Asegúrate de tener la versión más reciente
+    implementation(libs.androidx.recyclerview)
+    // 1. Core Library (Biblioteca Principal)
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+
+    // 2. Annotation Processor (Procesador de Anotaciones para GlideApp y extensiones)
+    kapt("com.github.bumptech.glide:compiler:4.16.0")
 }
