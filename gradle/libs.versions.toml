@@ -28,6 +28,9 @@ nav3 = "1.0.0-alpha11"
 kotlinxSerialization = "1.6.3"
 kotlinSerializationPlugin = "2.0.0"
 
+#Images
+coil = "2.6.0"
+
 # Testing
 junit = "4.13.2"
 junitVersion = "1.2.1"
@@ -76,6 +79,9 @@ androidx-navigation3-runtime = { group = "androidx.navigation3", name = "navigat
 androidx-navigation3-ui = { group = "androidx.navigation3", name = "navigation3-ui", version.ref = "nav3" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
 
+
+#---------- IMAGES ----------
+coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
 
 [plugins]
 #---------- CORE PLUGINS ----------
