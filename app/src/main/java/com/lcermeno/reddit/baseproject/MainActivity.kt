@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.lcermeno.reddit.baseproject.data.remoto.CharacterService
 import com.lcermeno.reddit.baseproject.data.repository.CharacterRepositoryImpl
+import com.lcermeno.reddit.baseproject.navigation.AppNavDisplay
 import com.lcermeno.reddit.baseproject.presentation.MainScreen
 import com.lcermeno.reddit.baseproject.presentation.MainViewModel
 import com.lcermeno.reddit.baseproject.ui.theme.BaseProjectTheme
@@ -30,7 +31,8 @@ class MainActivity : ComponentActivity() {
         val dummyAccess = mainViewModel.hashCode()
         setContent {
             BaseProjectTheme {
-                MainScreen()
+               // MainScreen()
+                AppNavDisplay()
             }
         }
     }

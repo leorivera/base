@@ -1,7 +1,9 @@
 package com.lcermeno.reddit.baseproject.domain
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.Serializable
 
+
+@Serializable
 data class Character(
     val id: Int,
     val name: String,

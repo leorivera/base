@@ -2,6 +2,7 @@ package com.lcermeno.reddit.baseproject.presentation
 
 import android.transition.CircularPropagation
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -27,10 +28,12 @@ import com.lcermeno.reddit.baseproject.domain.Character
 import com.lcermeno.reddit.baseproject.domain.CharacterListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.ui.Alignment
+import com.lcermeno.reddit.baseproject.navigation.AppNavDisplay
+import com.lcermeno.reddit.baseproject.routes.Route
 
 
 @Composable
-fun MainScreen(mainViewModel: MainViewModel = hiltViewModel()) {
+fun MainScreen(mainViewModel: MainViewModel = hiltViewModel(),onCharacterClick: (Character) -> Unit) {
 
     val uiState = mainViewModel.uiState.collectAsState()
     val state = uiState.value
@@ -49,7 +52,10 @@ fun MainScreen(mainViewModel: MainViewModel = hiltViewModel()) {
                 is CharacterListState.Success -> {
                     LazyColumn(modifier = Modifier.fillMaxSize()) {
                         items(state.data) { character ->
-                            CharacterItem(character)
+                            CharacterItem(character,
+                                onClick = {
+                                    onCharacterClick(character)
+                                })
                         }
                     }
                 }
@@ -75,9 +81,14 @@ fun Error(message: String) {
 }
 
 @Composable
-fun CharacterItem(character: Character) {
+fun CharacterItem(
+    character: Character,
+    onClick: (Character) -> Unit
+) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onClick(character) },
         verticalAlignment = Alignment.CenterVertically
     ) {
 
